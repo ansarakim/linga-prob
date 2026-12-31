@@ -324,10 +324,12 @@
   }
   /* Нәтиже экраны мұны күтпейді; жетпей қалса, бет келесі ашылғанда қайта жіберіледі */
   function sync() {
-    if (S.step !== 'result' || S.saved) return;
-    post(record()).then(function (ok) { if (ok) { S.saved = 1; save(); } });
+    if (S.step !== 'result' || (S.saved && (!S.wa || S.waSaved))) return;
+    var wa = S.wa;
+    send(record(), function () { S.saved = 1; if (wa) S.waSaved = 1; save(); }, true);
   }
   window.addEventListener('online', sync);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) sync(); });
 
   /* ── Нәтиже ───────────────────────────────────────────── */
   function result() {
@@ -362,7 +364,7 @@
     a.href = waLink(kid
       ? 'Сәлем! 8 минуттық видеоны алғым келеді.\nБаламның тест нәтижесі: ' + S.name + ', ' + r.level[0] + '\n' + line
       : 'Сәлем! Мен ' + S.name + ', 8 минуттық видеоны алғым келеді.\nДеңгейім: ' + r.level[0] + '\n' + line);
-    a.onclick = function () { S.wa = 1; save(); track(5); beacon(record()); };
+    a.onclick = function () { S.wa = 1; save(); sync(); track(5); };
     add(app, ol, t, who, add(el('div', 'stick'), a));
   }
 

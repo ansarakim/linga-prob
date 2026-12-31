@@ -30,6 +30,25 @@ function beacon(data) {
   if (!ok) post(data);
 }
 
+/* Кестеге сұраулар бір-бірден барады, өтпесе қайталанады: қатар барғанда Google кейде қате береді */
+var queue = [], sending = null;
+function send(data, done, first) {
+  queue[first ? 'unshift' : 'push']({ d: data, done: done, n: 0 });
+  pump();
+}
+function pump() {
+  if (sending || !queue.length) return;
+  var job = sending = queue.shift();
+  post(job.d).then(function (ok) {
+    sending = null;
+    if (ok) { if (job.done) job.done(); }
+    else if (CFG.API_URL && ++job.n < 5) setTimeout(function () { queue.push(job); pump(); }, 1500 * job.n);
+    pump();
+  });
+}
+/* Бет жабылып жатса, кезекте қалғаны бірден кетеді */
+window.addEventListener('pagehide', function () { queue.splice(0).forEach(function (j) { beacon(j.d); }); });
+
 /* 3-бөлімдегі 8 санақ. Бір адам бір күнде әр қадамда бір рет саналады. */
 var trackMem = {};
 function track(n) {
@@ -39,5 +58,5 @@ function track(n) {
   if (s.sent[n] || trackMem[day + n]) return;
   s.sent[n] = trackMem[day + n] = 1;
   store('linga_count', s);
-  beacon({ t: 'ev', n: n });
+  send({ t: 'ev', n: n });
 }
