@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Ағылшынның үш бөлігін қалай бірге дамытасың</title>
+<meta property="og:title" content="Ағылшынның үш бөлігін қалай бірге дамытасың">
+<meta name="theme-color" content="#F4F4F4">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+main{max-width:820px;margin:0 auto;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+h1{margin-bottom:20px}
+.pl{background:#000;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.scr{position:relative;aspect-ratio:16/9;flex:none}
+.scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.strip{position:absolute;left:0;right:0;z-index:1}
+.strip.t{top:0;height:28%}.strip.b{bottom:0;height:28%}
+.shield{position:absolute;inset:0;z-index:2;border:0;width:100%;background:transparent;display:grid;place-items:center;cursor:pointer}
+.shield svg{width:72px;height:72px;opacity:0}
+.shield.paused{background:rgba(0,0,0,.82)}.shield.paused svg{opacity:1}
+.cover{position:absolute;inset:0;z-index:3;background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
+.cover .btn{max-width:420px}
+.bar{display:flex;align-items:center;gap:6px;color:#fff;padding:4px 8px;flex:none}
+.ic{background:none;border:0;color:#fff;width:46px;height:46px;display:grid;place-items:center;cursor:pointer;flex:none}
+.ic svg{width:24px;height:24px}
+.bar input{flex:1;min-width:0;height:44px;accent-color:#6E92F5;cursor:pointer}
+.bar span{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cta{margin-top:20px}
+.pl:fullscreen{border-radius:0;width:100%;height:100%}
+.pl:-webkit-full-screen{border-radius:0;width:100%;height:100%}
+.pl:fullscreen .scr{flex:1;aspect-ratio:auto}
+.pl:-webkit-full-screen .scr{flex:1;aspect-ratio:auto}
+/* iPhone: беттегі блокты толық экранға аша алмайды, сондықтан экранды өзіміз толтырамыз */
+.pl.full{position:fixed;inset:0;z-index:50;border-radius:0}
+.pl.full .scr{flex:1;aspect-ratio:auto}
+@media (orientation:portrait){.pl.full{inset:auto;left:0;top:0;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Ағылшынның үш бөлігін қалай бірге дамытасың</h1>
+  <div class="pl" id="pl">
+    <div class="scr" id="scr">
+      <div id="yt"></div>
+      <div class="strip t"></div><div class="strip b"></div>
+      <button class="shield" id="shield" type="button" aria-label="Ойнату не тоқтату" hidden>
+        <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#1F4FCC"/><path d="M29 23l22 13-22 13z" fill="#fff"/></svg>
+      </button>
+      <div class="cover" id="cover" hidden>
+        <button class="ic" id="again" type="button" aria-label="Қайта көру"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5"/></svg></button>
+      </div>
+    </div>
+    <div class="bar" id="bar" hidden>
+      <button class="ic" id="play" type="button" aria-label="Ойнату не тоқтату"><svg viewBox="0 0 24 24" fill="currentColor"><path id="pico" d="M7 4l13 8-13 8z"/></svg></button>
+      <input type="range" id="seek" min="0" max="512" step="1" value="0" aria-label="Видеоның уақыты">
+      <span id="time">0:00</span>
+      <button class="ic" id="fs" type="button" aria-label="Толық экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </div>
+  <div class="cta" id="below"><a class="btn" id="cta" hidden>Тегін 1-сабақты WhatsApp-та алу</a></div>
+</main>
+<script src="../assets/common.js"></script>
+<script src="../assets/video.js"></script>
+</body>
+</html>
