@@ -260,21 +260,33 @@
       var before = raw.slice(0, caret).replace(/\D/g, '').length, d = raw.replace(/\D/g, ''), n = d.length;
       if (/^\s*\+\s*7/.test(raw) || d[0] === '8') d = d.slice(1);                 // «+7…», «8…»
       else if (n === 11 && d[0] === '7' && n - prev.length > 1) d = d.slice(1);   // «7701…» болып қойылған не автотолтырылған
+      /* «+7» тұрса да, 7-ні қайта жазған: 770…, 774… деген код жоқ, сондықтан бірінші 7 артық */
+      else if (n > 10 && /^7(70|74)/.test(d)) d = d.slice(1);
       before = Math.max(0, before - (n - d.length));
+      var extra = d.length > 10;
+      d = d.slice(0, 10);                                                        // 10 саннан артық жазылмайды
       prev = d;
-      var out = d.length <= 10 ? group(d) : d, pos = 0;
+      var out = group(d), pos = 0;
       for (var c = 0; pos < out.length && c < before; pos++) if (/\d/.test(out[pos])) c++;
       tel.i.value = out;
       tel.i.setSelectionRange(pos, pos);
-      err.hidden = true; tel.w.classList.remove('bad');
+      err.hidden = !extra; tel.w.classList.toggle('bad', extra);
     };
-    name.i.oninput = function () { name.w.classList.remove('bad'); };
+    /* Атқа цифр мен таңба жазылмайды */
+    name.i.oninput = function () {
+      var raw = name.i.value, bad = /[0-9_+=<>@#$%^&*(){}\[\]|\\\/:;"!?,~`№]/g, ok = raw.replace(bad, '');
+      if (ok !== raw) {
+        var at = raw.slice(0, name.i.selectionStart).replace(bad, '').length;
+        name.i.value = ok; name.i.setSelectionRange(at, at);
+      }
+      name.w.classList.remove('bad');
+    };
 
     f.onsubmit = function (e) {
       e.preventDefault();
       if (S.step !== 'form') return;
       var nm = name.i.value.trim().replace(/\s+/g, ' '), d = tel.i.value.replace(/\D/g, '');
-      var okN = !!nm, okT = d.length === 10;
+      var okN = /[^\s.'’-]/.test(nm), okT = d.length === 10;
       name.w.classList.toggle('bad', !okN); tel.w.classList.toggle('bad', !okT); err.hidden = okT;
       if (!okN) return name.i.focus();
       if (!okT) return tel.i.focus();

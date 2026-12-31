@@ -11,6 +11,7 @@
   Сілтеме өзгерсе, жаңасын assets/common.js ішіндегі API_URL-ға қой.
 */
 var TZ = 'Asia/Almaty';
+var SHEET_ID = '';   // бос болса, скрипт қосылған кестенің өзі. Нақты ID тек Google-дағы көшірмеде тұрады
 var HEAD = ['Уақыты', 'Аты', 'WhatsApp', 'Кімге', 'Не үшін', 'Өзі қиын дегені', 'Грамматика / Сөздік қор / Ойлау',
   'Деңгейі', 'Ең әлсіз жері', '12 жауабы', 'Тестке кеткен уақыт', 'WhatsApp батырмасын басты ма', 'ID'];
 var COUNT = ['Күні', '1. Тест бетін ашты', '2. Тестті бастады', '3. 12 сұрақты бітірді', '4. Нөмірін қалдырды',
@@ -36,7 +37,7 @@ function doPost(e) {
 }
 
 function sheet_(name, head) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(name);
+  var ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(name);
   if (!sh) {
     sh = ss.insertSheet(name);
     sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold');
