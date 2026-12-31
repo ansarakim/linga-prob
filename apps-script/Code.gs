@@ -1,14 +1,14 @@
 /*
   Linga тесті: нәтижелерді Google кестеге жазады. Екі парақты өзі ашады: «Нәтижелер» және «Санақ».
 
-  Қосу (бір рет):
-  1. Жаңа Google кесте аш: sheets.new
-  2. Кеңейтімдер (Extensions) → Apps Script. Ішіндегіні өшіріп, осы файлды толық қой, сақта.
-  3. Deploy → New deployment → Web app. Execute as: Me. Who has access: Anyone. Deploy, рұқсат бер.
-  4. Шыққан .../exec сілтемесін assets/common.js ішіндегі API_URL-ға қой.
-  5. Кестені Алмасқа бөліс (Share).
+  Қосу (бір рет), ескі тесттің кестесіне:
+  1. Ескі нәтижелер түсетін Google кестені аш → Кеңейтімдер (Extensions) → Apps Script.
+  2. Files жанындағы «+» → Script. Осы файлды толық қой, сақта. Ескі кодқа тиме.
+  3. Deploy → Manage deployments → Edit (қарындаш). Version: New version. Execute as: Me.
+     Who has access: Anyone. Deploy, рұқсат бер. Сілтеме сол күйі қалады.
+  4. Кестені Алмасқа бөліс (Share).
 
-  Кейін кодты өзгертсең: Deploy → Manage deployments → Edit → New version (сілтеме сол күйі қалады).
+  Сілтеме өзгерсе, жаңасын assets/common.js ішіндегі API_URL-ға қой.
 */
 var TZ = 'Asia/Almaty';
 var HEAD = ['Уақыты', 'Аты', 'WhatsApp', 'Кімге', 'Не үшін', 'Өзі қиын дегені', 'Грамматика / Сөздік қор / Ойлау',

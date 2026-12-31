@@ -1,6 +1,7 @@
 /* Екі бетке ортақ баптаулар. Өзгертетін нәрсенің бәрі осы жерде. */
 var CFG = {
-  API_URL: '',               // Google Apps Script сілтемесі (.../exec). apps-script/Code.gs ішіндегі нұсқауды қара
+  // Google Apps Script сілтемесі (ескі тесттегі кесте). apps-script/Code.gs ішіндегі нұсқауды қара
+  API_URL: 'https://script.google.com/macros/s/AKfycbzeDIFMbkxuAf8n1lxXgIuSeHBZnWiLjYBgMx4U4wgbN987Z2bPXtVgHzniSVMGUJLPgw/exec',
   WA: '77080094916',
   SPEED_SECONDS: 8,          // тез жауап беретін 4 сұраққа берілетін уақыт
   VIDEO_ID: 'Pjcz52Gx8Ug',
